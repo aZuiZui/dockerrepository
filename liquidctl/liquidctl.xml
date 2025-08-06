@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>liquidtemp</Name>
+  <Repository>pstewardyul/liquidtemp@sha256:a6d8ed159e0a36872a1ec9b640ffc214810ca4d6110aae0b18932909a0fe85da</Repository>
+  <Registry/>
+  <Network>none</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>true</Privileged>
+  <Support>https://forums.unraid.net/topic/139322-docker-with-liquidctl-and-smartctl-control-your-nzxt-usb-fan-speeds-with-hdd-temps/</Support>
+  <Project>https://hub.docker.com/r/pstewardyul/liquidtemp</Project>
+  <Overview>NZXT RGB &amp;amp; Fan Controller - AC-CRFR0-B1-6 and focusing only on controlling the fan speed (fan1, fan2, fan3).&#xD;
+FAN 1 is dedicated to the HDD&#xD;
+FAN 2 is dedicated to the NVMe&#xD;
+FAN 3 is dedicated for the Case / MB&#xD;
+&#xD;
+Privileged is needed to access the USB controller</Overview>
+  <Category>Tools: Status:Stable</Category>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRlUEJJwv6xIzlodf4t5r9Y9oMpTqPHVjMcQ&amp;amp;s</Icon>
+  <ExtraParams>--log-opt max-size=50m</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1754476023</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Modded by Zuluuk</Requires>
+  <Config Name="data" Target="/usr/local/bin" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/liquidctl/</Config>
+  <Config Name="HDD Temp Thresholds" Target="HDD_TEMP_THRESHOLDS_ENV" Default="20,25,30,35,40,45" Mode="" Description="Click on Add another Path, Port, Variable, Label or Device:&#13;&#10;Config Type: Variable&#13;&#10;Name: Thresholds&#13;&#10;Key: THRESHOLDS_ENV&#13;&#10;Value: 20,25,30,35,40,45" Type="Variable" Display="always" Required="false" Mask="false">20,30,35,40,50</Config>
+  <Config Name="Fan 1 Speeds" Target="FAN1_SPEEDS_ENV" Default="20,30,40,50,60,100" Mode="" Description="Click on Add another Path, Port, Variable, Label or Device:&#13;&#10;Config Type: Variable&#13;&#10;Name: Fan Speeds&#13;&#10;Key: FAN_SPEEDS_ENV&#13;&#10;Value: 20,30,40,50,60,100" Type="Variable" Display="always" Required="false" Mask="false">10,40,50,60,100</Config>
+  <Config Name="NVME Temp Thresholds" Target="NVME_TEMP_THRESHOLDS_ENV" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">20,30,35,40,50</Config>
+  <Config Name="Fan 2 Speeds" Target="FAN2_SPEEDS_ENV" Default="20,30,40,50,60,100" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">10,40,50,60,100</Config>
+  <Config Name="MB Temp Thresholds" Target="MB_TEMP_THRESHOLDS_ENV" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">20,30,35,40,50</Config>
+  <Config Name="Fan 3 Speeds" Target="FAN3_SPEEDS_ENV" Default="20,30,40,50,60,100" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">10,40,50,60,100</Config>
+  <Config Name="Excluded Drives from temp calc" Target="EXCLUDED_DRIVES_ENV" Default="" Mode="" Description="Click on Add another Path, Port, Variable, Label or Device:&#13;&#10;Config Type: Variable&#13;&#10;Name: Excluded Drives from temp calc&#13;&#10;Key: EXCLUDED_DRIVES_ENV&#13;&#10;Value: {ENTER WHAT EVER DRIVES YOU DON'T WANT TO CHECK TEMP,. example " Type="Variable" Display="always" Required="false" Mask="false">sda</Config>
+  <Config Name="Fans" Target="FAN_QUANTITY_ENV" Default="3" Mode="" Description="Click on Add another Path, Port, Variable, Label or Device:&#13;&#10;Config Type: Variable&#13;&#10;Name: Fans&#13;&#10;Key: FAN_QUANTITY_ENV&#13;&#10;Value: {ENTER QUANTITY OF FANS UNDER CONTROL, example " Type="Variable" Display="always" Required="false" Mask="false">3</Config>
+  <TailscaleStateDir/>
+</Container>
